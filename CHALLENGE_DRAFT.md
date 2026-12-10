@@ -29,7 +29,7 @@ Most issues are bug reports and feature requests. Work moves across a task board
 
 ### Kubernetes enhancements
 
-Each new feature of Kubernetes is described by a Kubernetes Enhancement Proposal (KEP), and its issue in this repository follows the feature across releases, with labels for its stage and for the special interest group that owns it. Pull requests add or change the proposal documents. A bot, Prow, carries out the commands that people write, such as `/lgtm` and `/approve` (the `commands` attribute), and merges. The features themselves are built in other repositories, mostly `kubernetes/kubernetes`.
+Each new feature of Kubernetes is described by a Kubernetes Enhancement Proposal (KEP), and its issue in this repository follows the feature across releases, with labels for its stage and for the special interest group that owns it. Pull requests add or change the proposal documents. A bot, Prow, carries out the commands that people write, such as `/lgtm` and `/approve` (the `commands` attribute), and merges. The features themselves are built in other repositories, mostly `kubernetes/kubernetes`. Until 2018 the pull requests here mostly drafted the notes and schedule of each release. The proposal documents moved here from `kubernetes/community` on 1 December 2018 ([#638](https://github.com/kubernetes/enhancements/pull/638)), so pull requests before and after that date do different work.
 
 ### Files
 
@@ -42,7 +42,7 @@ Each variant has an OCEL 2.0 file, the DuckDB file it was exported from, and CSV
 
 ## Questions
 
-The goal is to gain knowledge from the two logs: how these projects work, who does what, and how that changes. The questions below guide the analysis and the report, from description to discovery, conformance and forecasting. Participants are free to go beyond them, answer some on one log or on both, and try what the questions do not name. Findings that hold in both repositories, or hold in one and fail in the other, are especially welcome. Questions that look ahead, such as forecasting and prediction, should use the leak-safe variant: fit on the training log of `leak-safe/split/` and evaluate on its test log. The test log also holds the history before the separation time, 26 September 2025, 13:30 UTC in the Camunda Modeler and 19 August 2024, 11:59 UTC in Kubernetes, and only prefixes that end between that time and the start of the end window are evaluated ([`RELEASE.md`](RELEASE.md) §6). This split takes pull requests as cases. A forecast or prediction with another case, such as the issue, can split the leak-safe log the same way, and should report how.
+The goal is to gain knowledge from the two logs: how these projects work, who does what, and how that changes. The questions below guide the analysis and the report, from description to discovery, conformance and forecasting. Participants are free to go beyond them, answer some on one log or on both, and try what the questions do not name. Findings that hold in both repositories, or hold in one and fail in the other, are especially welcome. Questions that look ahead, such as forecasting and prediction, should use the leak-safe variant: fit on the training log of `leak-safe/split/` and evaluate on its test log. The test log also holds the history before the separation time, 26 September 2025, 13:30 UTC in the Camunda Modeler and 19 August 2024, 11:59 UTC in Kubernetes, and only prefixes that end between that time and the start of the end window are evaluated ([`RELEASE.md`](RELEASE.md) §6). This split takes pull requests as cases. A forecast or prediction with another case, such as the issue, can split the leak-safe log the same way, and should report how. To forecast the process as a whole, such as how much work arrives each week, do not use this split, which leaves out the longest pull requests and those that start in the end window: fit on the whole leak-safe log up to the separation time and evaluate on what follows ([`RELEASE.md`](RELEASE.md) §6).
 
 **1. Descriptive analysis.** What happens in the two repositories, who does it, and how much of the work do people, bots and the AI reviewer do? How is review organised, where does the time go, what and whom does the work wait for, and how is the load shared?
 
@@ -50,9 +50,9 @@ The goal is to gain knowledge from the two logs: how these projects work, who do
 
 **3. Conformance.** How closely does the work follow the way each project says it works, and what do the deviations tell?
 
-**4. Concept drift.** How, when and why did the two processes change over the years, and what did the arrival of an AI reviewer change?
+**4. Concept drift (time and change).** What rhythms does the work follow, over the day, the week and the release cycle? How, when and why did the two processes change over the years? Was a change gradual or sudden, and did it change what is done, who does it or how long it takes? What did the arrival of an AI reviewer change?
 
-**5. Process model forecasting.** How will the process look in the coming months, and which parts of it can be forecast?
+**5. Process model forecasting.** How will the process as a whole look in the coming months: how much work arrives, which paths it takes, and how the load on reviewers develops? Which parts can be forecast, how far ahead, and do forecasts hold when the process itself changes?
 
 **6. Predictive process monitoring.** What can be predicted about running cases, such as their outcome, their remaining time or their next step, and does information from other objects help?
 
