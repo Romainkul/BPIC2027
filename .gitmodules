@@ -1,0 +1,4 @@
+[submodule "repos/pystackt"]
+	path = repos/pystackt
+	url = https://github.com/Romainkul/pystackt.git
+	branch = extraction-speed-and-richer-events
