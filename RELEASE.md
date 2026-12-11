@@ -107,7 +107,7 @@ Unlike the split, these cuts keep every pull request, including the longest and 
 
 ## 7. Reproduce
 
-After cloning, run `git submodule update --init --recursive` to obtain PyStack't. The release files were built with `c9ceaad`. This checkout pins `d54997f`, which reproduced the four full and leak-safe OCEL exports [row for row](https://github.com/Romainkul/BPIC2027/commit/cb7c74f).
+After cloning, run `git submodule update --init --recursive` to obtain PyStack't. The release files were built with `c9ceaad`. This checkout pins `d54997f`, which reproduced the four full and leak-safe OCEL exports row for row.
 
 `scripts/run.py` runs the steps in order: `log` extracts the event log live or takes an extraction as it is, `validate` checks it, `variants` builds the two variants, `split` makes the training and test logs, and `package` completes the package and runs its checks. `release.py dictionary` then writes `DATA_DICTIONARY.md` from both packages.
 
