@@ -86,7 +86,7 @@ Three properties of the split matter for its use:
 
 - **Events in both logs.** Both logs start at the beginning of the data, so the events of issues before the separation are in both, and so is a cross-reference between a training case and a test case. Objects used in both periods are in both logs, each with its values up to that log's end (`in_both_logs` in `split.json`).
 - **The cases each set holds.** A case of either log closed within the cutoff, so the pull requests that stay open longer, most of them never merged, are in neither log. Results on the split describe pull requests that close within that time.
-- **What shows the test period.** Only `train.*` holds nothing after the separation, apart from the values kept on purpose (§4). The test log, `cases.csv`, `split.json` and both whole variants show the test period or its outcomes. Test prefixes are cut with `split.py window`, since deleting events alone would leave objects that start later, such as commits, which start at their merge.
+- **What shows the test period.** Only `train.*` and a `window` cut at the separation hold nothing after it, apart from the values kept on purpose (§4). The test log, `cases.csv`, `split.json` and both whole variants show the test period or its outcomes. Test prefixes are cut with `split.py window`, since deleting events alone would leave objects that start later, such as commits, which start at their merge.
 
 For example, to predict remaining time for Modeler PR #5270 at 00:00 UTC on 1 October 2025, cut the whole leak-safe log at that time.
 
@@ -95,6 +95,15 @@ python -B scripts/release/split.py window modeler/release/leak-safe --log-name m
 ```
 
 Find #5270 by its PR number in the cut and compute features from that history, including any reviewer workload across open PRs. After predicting, use its `closed` value in `test.cases.csv` to score the remaining time. It closed on 14 October at 11:45:45 UTC.
+
+A forecast of the process as a whole, such as the weekly number of each activity, fits on the whole leak-safe log up to the separation time in `split.json` and is scored on the events from the separation to the end of November 2026, the last full month.
+
+```bash
+python -B scripts/release/split.py window modeler/release/leak-safe --log-name modeler --end 2025-09-26T13:30:29 --out modeler/results/forecast --name history
+python -B scripts/release/split.py window modeler/release/leak-safe --log-name modeler --end 2026-12-01 --out modeler/results/forecast --name actual
+```
+
+Unlike the split, these cuts keep every pull request, including the longest and those that start in the end window. `actual` also holds the history, so score only its events from the separation on, and match objects by `number`, since each cut numbers its ids anew.
 
 ## 7. Reproduce
 
